@@ -1,29 +1,34 @@
-<h1 align="center">AeroTTA: Dual-Granularity Low-Rank Test-Time Adaptation for Open-Vocabulary UAV Semantic Segmentation</h1>
+<h1 align="center">AeroTTA: Presence-Guided Dual-Granularity Test-Time Adaptation for Open-Vocabulary UAV Segmentation</h1>
 
 <p align="center">
-  <strong>Mingzhong Jiang<sup>1</sup>, Shaoyuan Li<sup>1,*</sup></strong><br>
+  <strong>Mingzhong Jiang<sup>1</sup>, Shao-Yuan Li<sup>1,*</sup>, Junyi Mei<sup>2</sup>, Sheng-Jun Huang<sup>1</sup>, Songcan Chen<sup>1</sup></strong><br>
   <sup>1</sup>Nanjing University of Aeronautics and Astronautics, Nanjing, China<br>
+  <sup>2</sup>The University of Melbourne, Melbourne, Australia<br>
+  <sup>*</sup>Corresponding author
 </p>
 
 ## Abstract
 
-Open-vocabulary semantic segmentation removes fixed taxonomies, but scale and
-viewpoint shifts in low-altitude UAV imagery imbalance spatial evidence and
-aggravate category confusion. To address these issues, we propose AeroTTA. It
-first performs presence-guided class-aware evidence mining to construct sparse
-and conflict-free class-specific spatial evidence, preventing dominant classes
-from monopolizing test-time supervision. Building on this evidence, we
-introduce dual-granularity collaborative calibration: a local branch constructs
-Presence-Tempered Spatial Targets (PTSTs) to suppress overly strong local class
-responses, while a global presence branch calibrates image-level
-category-presence responses to preserve present classes and suppress absent
-ones. Together, they reduce spurious responses in ambiguous regions while
-preserving valid category-level evidence. AeroTTA performs lightweight low-rank
-adaptation by updating only a small set of LoRA parameters, requiring neither
-source data nor target annotations. Experiments demonstrate state-of-the-art
-performance on UAV benchmarks, achieving an average mIoU improvement of 2.1%
-over the previous best, while demonstrating favorable generalization and
-transferability.
+Open-vocabulary semantic segmentation enables recognition beyond fixed
+taxonomies, yet its application to low-altitude UAV imagery remains challenging
+due to substantial scale and viewpoint variations, which induce uneven
+category-wise spatial responses and pronounced category confusion. To address
+these issues, we propose AeroTTA, a test-time adaptation framework for
+open-vocabulary UAV semantic segmentation. AeroTTA first performs
+presence-guided class-aware evidence mining to construct sparse, conflict-free
+spatial evidence for each category, preventing test-time supervision from
+concentrating on a few dominant categories. Building on this evidence, we
+introduce a dual-granularity collaborative calibration mechanism. A local
+branch constructs Presence-Tempered Spatial Targets (PTSTs) to temper overly
+strong local responses, while a global branch calibrates image-level presence
+scores to reinforce present categories and suppress absent ones. This joint
+calibration suppresses spurious responses in ambiguous regions and alleviates
+category confusion. AeroTTA updates only a small set of LoRA parameters,
+requiring neither source data nor target annotations. Experiments demonstrate
+state-of-the-art performance on UAV benchmarks, achieving an average 2.1% mIoU
+improvement over existing methods, with favorable generalization and
+transferability. 
+
 
 
 ## Environment Setup
@@ -133,3 +138,13 @@ Replace `cfg_uavid.py` with `cfg_udd5.py`, `cfg_vdd.py`, `cfg_potsdam.py`, or
 <p align="center">
   <img src="assets/visual.png" width="100%" alt="Qualitative segmentation visualization">
 </p>
+
+## Acknowledgements
+
+This work was supported by the National Key R&D Program of China
+(2024YFB3311401), NSFC (62576168), and the Fundamental Research Funds for the
+Central Universities (NXD2026008).
+
+AeroTTA is built upon [SAM 3](https://github.com/facebookresearch/sam3) and
+[SegEarth-OV3](https://github.com/earth-insights/SegEarth-OV-3). We sincerely thank the authors for making
+their models and code publicly available.
