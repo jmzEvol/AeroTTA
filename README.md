@@ -1,7 +1,7 @@
 <h1 align="center">AeroTTA: Presence-Guided Dual-Granularity Test-Time Adaptation for Open-Vocabulary UAV Segmentation</h1>
 
 <p align="center">
-  <strong>Mingzhong Jiang, Shao-Yuan Li<sup>1,*</sup>, Sheng-Jun Huang, Songcan Chen</strong><br>
+  <strong>Mingzhong Jiang, Shao-Yuan Li<sup>*</sup>, Sheng-Jun Huang, Songcan Chen</strong><br>
 Nanjing University of Aeronautics and Astronautics, Nanjing, China<br>
 
   
