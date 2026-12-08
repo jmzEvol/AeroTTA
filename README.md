@@ -1,6 +1,6 @@
 <h1 align="center">AeroTTA: Presence-Guided Dual-Granularity Test-Time Adaptation for Open-Vocabulary UAV Segmentation</h1>
 
-<p align="center">
+
 <div style="text-align: center;">
 <strong>
 Mingzhong Jiang<sup>1</sup>,
